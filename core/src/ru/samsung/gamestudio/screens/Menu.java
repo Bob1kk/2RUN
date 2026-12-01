@@ -52,9 +52,11 @@ public class Menu extends ScreenAdapter{
         game.batch.begin();
 
         game.batch.draw(backgroundTexture, 0, 0, MyGdxGame.SCR_WIDTH, MyGdxGame.SCR_HEIGHT);
-        font.draw(game.batch, "Flappy Bird", 440, 500);
+        layout.setText(font, "Flappy Bird");
+        float titleWidth = layout.width;
+        font.draw(game.batch, layout, 440, 500);
         layout.setText(font, "Best: " + game.highScore);
-        font.draw(game.batch, layout, (MyGdxGame.SCR_WIDTH - layout.width) / 2, 620);
+        font.draw(game.batch, layout, 440 + (titleWidth - layout.width) / 2, 620);
         font.draw(game.batch, "Нажмите Пробел или Правую кнопку", 150, 200);
         game.batch.end();
 
@@ -67,6 +69,7 @@ public class Menu extends ScreenAdapter{
     @Override
 
     public void dispose() {
+        backgroundTexture.dispose();
         font.dispose();
     }
 }

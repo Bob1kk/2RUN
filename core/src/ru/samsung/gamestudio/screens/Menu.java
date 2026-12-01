@@ -16,9 +16,10 @@ public class Menu extends ScreenAdapter{
 
     public Menu (MyGdxGame game) {
         this.game = game;
+        backgroundTexture = new Texture("backgrounds/menu_bg.jpg");
         FreeTypeFontGenerator generator = new FreeTypeFontGenerator(Gdx.files.internal("21028.ttf"));
         FreeTypeFontParameter parameter = new FreeTypeFontParameter();
-        parameter.size = 15;
+        parameter.size = 13;
         parameter.color = Color.WHITE;
         parameter.borderWidth = 3f;
         parameter.shadowOffsetX = 3;
@@ -40,8 +41,6 @@ public class Menu extends ScreenAdapter{
     @Override
 
     public void render(float delta) {
-        backgroundTexture = new Texture("backgrounds/menu_bg.jpg");
-
         ScreenUtils.clear(0.1f, 0.1f, 0.2f, 0.1f);
         game.camera.update();
         game.batch.setProjectionMatrix(game.camera.combined);
@@ -49,9 +48,8 @@ public class Menu extends ScreenAdapter{
         game.batch.begin();
 
         game.batch.draw(backgroundTexture, 0, 0, MyGdxGame.SCR_WIDTH, MyGdxGame.SCR_HEIGHT);
-        font.draw(game.batch, "Flappy Bird", 500, 500);
-        font.draw(game.batch, "Нажимайте Пробел или Правую кнопку мышки", 100, 350);
-        font.draw(game.batch, "для игры", 521, 280);
+        font.draw(game.batch, "Flappy Bird", 440, 500);
+        font.draw(game.batch, "Нажмите Пробел или Правую кнопку", 150, 200);
         game.batch.end();
 
         if (Gdx.input.justTouched()) {

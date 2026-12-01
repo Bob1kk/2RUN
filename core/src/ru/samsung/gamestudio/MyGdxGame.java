@@ -6,6 +6,7 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
 import ru.samsung.gamestudio.screens.ScreenGame;
 import ru.samsung.gamestudio.screens.ScreenRestart;
+import ru.samsung.gamestudio.screens.Menu;
 
 public class MyGdxGame extends Game {
 
@@ -26,7 +27,7 @@ public class MyGdxGame extends Game {
 
         screenGame = new ScreenGame(this);
         screenRestart = new ScreenRestart(this);
-        setScreen(screenGame);
+        setScreen(new Menu(this));
     }
 
 

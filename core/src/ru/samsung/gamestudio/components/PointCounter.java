@@ -7,11 +7,17 @@ import com.badlogic.gdx.graphics.g2d.BitmapFont;
 public class PointCounter {
 
     int x, y;
+    String label;
     BitmapFont font;
 
     public PointCounter(int x, int y) {
+        this(x, y, "Score: ");
+    }
+
+    public PointCounter(int x, int y, String label) {
         this.x = x;
         this.y = y;
+        this.label = label;
 
         font = new BitmapFont();
         font.getData().setScale(5f);
@@ -19,7 +25,7 @@ public class PointCounter {
     }
 
     public void draw(Batch batch, int countOfPoints) {
-        font.draw(batch, "Score: " + countOfPoints, x, y);
+        font.draw(batch, label + countOfPoints, x, y);
     }
 
     public void dispose() {

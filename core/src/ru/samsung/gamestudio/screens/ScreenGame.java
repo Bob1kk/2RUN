@@ -4,6 +4,7 @@ import static ru.samsung.gamestudio.MyGdxGame.SCR_HEIGHT;
 import static ru.samsung.gamestudio.MyGdxGame.SCR_WIDTH;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.utils.ScreenUtils;
 
@@ -22,6 +23,7 @@ public class ScreenGame implements Screen {
 
     Bird bird;
     PointCounter pointCounter;
+    PointCounter highScoreCounter;
     MovingBackground background;
 
     int tubeCount = 3;
@@ -37,6 +39,7 @@ public class ScreenGame implements Screen {
         background = new MovingBackground("backgrounds/game_bg.png");
         bird = new Bird(20, SCR_HEIGHT / 2, 10, 200, 150);
         pointCounter = new PointCounter(SCR_WIDTH - pointCounterMarginRight, SCR_HEIGHT - pointCounterMarginTop);
+        highScoreCounter = new PointCounter(540, SCR_HEIGHT - pointCounterMarginTop, "Best: ");
     }
 
 
@@ -54,9 +57,14 @@ public class ScreenGame implements Screen {
         if (isGameOver) {
             myGdxGame.screenRestart.gamePoints = gamePoints;
             myGdxGame.setScreen(myGdxGame.screenRestart);
+            if (gamePoints > myGdxGame.highScore){
+                myGdxGame.highScore = gamePoints;
+                myGdxGame.prefs.putInteger("highscore", myGdxGame.highScore);
+                myGdxGame.prefs.flush();
+            }
         }
 
-        if (Gdx.input.justTouched()) {
+        if (Gdx.input.justTouched() || Gdx.input.isKeyJustPressed(Input.Keys.SPACE)) {
             bird.onClick();
         }
 
@@ -87,6 +95,7 @@ public class ScreenGame implements Screen {
         bird.draw(myGdxGame.batch);
         for (Tube tube : tubes) tube.draw(myGdxGame.batch);
         pointCounter.draw(myGdxGame.batch, gamePoints);
+        highScoreCounter.draw(myGdxGame.batch, myGdxGame.highScore);
 
         myGdxGame.batch.end();
     }
@@ -116,6 +125,7 @@ public class ScreenGame implements Screen {
         bird.dispose();
         background.dispose();
         pointCounter.dispose();
+        highScoreCounter.dispose();
         for (int i = 0; i < tubeCount; i++) {
             tubes[i].dispose();
         }

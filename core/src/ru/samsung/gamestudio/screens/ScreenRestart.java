@@ -1,6 +1,7 @@
 package ru.samsung.gamestudio.screens;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.ScreenUtils;
@@ -17,6 +18,7 @@ public class ScreenRestart implements Screen {
     MovingBackground background;
     TextButton buttonRestart;
     PointCounter pointCounter;
+    PointCounter highScoreCounter;
 
     int gamePoints;
 
@@ -24,6 +26,7 @@ public class ScreenRestart implements Screen {
         this.myGdxGame = myGdxGame;
 
         pointCounter = new PointCounter(750, 530);
+        highScoreCounter = new PointCounter(510, 300, "Best: ");
         buttonRestart = new TextButton(100, 400, "Restart");
         background = new MovingBackground("backgrounds/restart_bg.png");
     }
@@ -35,6 +38,10 @@ public class ScreenRestart implements Screen {
 
     @Override
     public void render(float delta) {
+
+        if (Gdx.input.isKeyJustPressed(Input.Keys.SPACE)) {
+            myGdxGame.setScreen(myGdxGame.screenGame);
+        }
 
         if (Gdx.input.justTouched()) {
 
@@ -55,6 +62,7 @@ public class ScreenRestart implements Screen {
         background.draw(myGdxGame.batch);
         buttonRestart.draw(myGdxGame.batch);
         pointCounter.draw(myGdxGame.batch, gamePoints);
+        highScoreCounter.draw(myGdxGame.batch, myGdxGame.highScore);
 
         myGdxGame.batch.end();
     }

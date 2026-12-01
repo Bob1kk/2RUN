@@ -1,6 +1,8 @@
 package ru.samsung.gamestudio;
 
 import com.badlogic.gdx.Game;
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Preferences;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
@@ -10,6 +12,8 @@ import ru.samsung.gamestudio.screens.Menu;
 
 public class MyGdxGame extends Game {
 
+    public Preferences prefs;
+    public int highScore;
     public SpriteBatch batch;
     public OrthographicCamera camera;
 
@@ -24,6 +28,9 @@ public class MyGdxGame extends Game {
         batch = new SpriteBatch();
         camera = new OrthographicCamera();
         camera.setToOrtho(false, SCR_WIDTH, SCR_HEIGHT);
+
+        prefs = Gdx.app.getPreferences("myGameSave");
+        highScore = prefs.getInteger("highscore", 0);
 
         screenGame = new ScreenGame(this);
         screenRestart = new ScreenRestart(this);
